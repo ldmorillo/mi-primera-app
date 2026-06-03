@@ -1,0 +1,29 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Traductor de Números</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-card style="margin-top: 20px;">
+    <ion-card-content>
+      <ion-item lines="floating">
+        <ion-input type="number" label="Ingresa un número (1 al 1000)" labelPlacement="floating" [(ngModel)]="numero"></ion-input>
+      </ion-item>
+      
+      <ion-button expand="block" style="margin-top: 25px;" (click)="convertir()">
+        Traducir a Letras
+      </ion-button>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-card *ngIf="resultadoLetras !== ''" color="secondary" style="margin-top: 20px;">
+    <ion-card-content class="ion-text-center">
+      <h2 style="margin: 0 0 5px 0; font-size: 1em; opacity: 0.8;">En letras:</h2>
+      <p style="text-transform: uppercase; font-size: 1.4em; font-weight: bold; margin: 0;">{{ resultadoLetras }}</p>
+    </ion-card-content>
+  </ion-card>
+</ion-content>

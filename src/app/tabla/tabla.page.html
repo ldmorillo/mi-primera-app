@@ -1,0 +1,34 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Tabla de Multiplicar</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-card style="margin-top: 20px;">
+    <ion-card-content>
+      <ion-item lines="floating">
+        <ion-input type="number" label="Número para la tabla" labelPlacement="floating" [(ngModel)]="numeroTabla"></ion-input>
+      </ion-item>
+      
+      <ion-button expand="block" style="margin-top: 25px;" (click)="generarTabla()">
+        Generar Tabla (Hasta el 13)
+      </ion-button>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-card *ngIf="filasTabla.length > 0" style="margin-top: 20px;">
+    <ion-card-content style="padding: 0;">
+      <ion-list lines="inset">
+        <ion-item *ngFor="let fila of filasTabla" class="ion-text-center">
+          <ion-label style="font-size: 1.2em; font-weight: 500; color: var(--ion-color-dark);">
+            {{ fila }}
+          </ion-label>
+        </ion-item>
+      </ion-list>
+    </ion-card-content>
+  </ion-card>
+</ion-content>
